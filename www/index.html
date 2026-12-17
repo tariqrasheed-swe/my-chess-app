@@ -658,8 +658,6 @@ setInterval(()=>{
 addEventListener("beforeunload",save);
 document.addEventListener("visibilitychange",()=>{lastT=Date.now();if(document.hidden)save()});
 
-if(load()&&hist.length&&!over){lastT=Date.now();render()}
-else{reset();setTimeout(()=>newDlg(true),250)}
 /* ---------- game review (on-device engine) ---------- */
 const PV={P:100,N:320,B:330,R:500,Q:900,K:0};
 const PT=s=>s.trim().split(/\s+/).map(Number);
@@ -914,6 +912,9 @@ function sfxMate(base){
 }
 function clack(t0){if(!playBuf("move",t0))knock(t0,.8,150)}
 loadSnd();
+/* ---------- launch (must stay last) ---------- */
+if(load()&&hist.length&&!over){lastT=Date.now();render()}
+else{reset();setTimeout(()=>newDlg(true),250)}
 </script>
 </body>
 </html>

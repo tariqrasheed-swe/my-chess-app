@@ -16,6 +16,22 @@ jobs:
         with:
           node-version: 24
       - run: npm install
+      - name: Add Stockfish engine
+        run: |
+          npm install stockfish --no-save
+          SF=$(find node_modules/stockfish -type f -name '*lite-single*.js' | head -1)
+          if [ -z "$SF" ]; then SF=$(find node_modules/stockfish -type f -name '*single*.js' | grep -v asm | head -1); fi
+          echo "Using: $SF"
+          if [ -n "$SF" ] && [ -f "${SF%.js}.wasm" ]; then
+            mkdir -p www/stockfish
+            cp "$SF" www/stockfish/sf.js
+            cp "${SF%.js}.wasm" www/stockfish/sf.wasm
+            cp "${SF%.js}.wasm" "www/stockfish/$(basename "${SF%.js}").wasm"
+            ls -la www/stockfish
+          else
+            echo "Stockfish files not found - the app will use its basic engine"
+            find node_modules/stockfish -type f | head -30
+          fi
       - run: npx cap add android
       - run: npx cap sync android
       - run: chmod +x android/gradlew
